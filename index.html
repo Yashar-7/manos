@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Manos: carpinteros, plomeros y electricistas verificados en Mar del Plata. Pedí presupuesto gratis y coordiná por WhatsApp.">
+<title>Manos — Profesionales en Mar del Plata</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Cpath fill='%232F6FED' d='M7 18c0-4 3-6 6-5 1-3 3-4 5-3v8c2 1 3 3 2 5-2 3-7 5-11 3-2-2-2-5-2-8z'/%3E%3Cpath fill='%23FF7A1A' d='M16 16c1-3 4-4 6-3 1 2 2 3 4 3 0 4-3 8-8 8-2 0-3-1-4-2 1 0 3-1 2-6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E3A5F;
+    --blue: #2F6FED;
+    --blue-dark: #245ED6;
+    --orange: #F47B20;
+    --orange-dark: #E06812;
+    --wa: #25D366;
+    --star: #F5A524;
+    --muted: #8B97A8;
+    --text: #5C6B80;
+    --line: #E7ECF2;
+    --chip: #F2F4F7;
+    --canvas: #F5F7FB;
+    --shadow: 0 8px 24px rgba(30, 58, 95, 0.06);
+    --tab-h: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    background: var(--canvas);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+  button, input, textarea, select { font-family: inherit; }
+  button { cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 16px; }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: #fff;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; background: none; border: 0; padding: 0; color: inherit; text-align: left; }
+  .logo-mark { width: 40px; height: 40px; flex: none; }
+  .brand-name { display: block; font-size: 22px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: var(--navy); }
+  .brand-city { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; }
+
+  .tools { position: relative; display: flex; align-items: center; gap: 8px; flex: none; }
+  .loc, .bell {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--navy);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  }
+  .loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 10px 0 9px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .loc span { max-width: 108px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .loc svg, .bell svg { flex: none; }
+  .bell {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .bell .dot {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FF3B30;
+    border: 1.5px solid #fff;
+  }
+  .how {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--navy);
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  }
+  .how-header { display: none; }
+  .how-tab {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    margin: 8px 6px 8px 0;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--blue);
+    font-size: 9px;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+  .pop {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 240px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(30, 58, 95, 0.14);
+    padding: 6px;
+    z-index: 5;
+  }
+  .pop button {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 10px 10px;
+  }
+  .pop button:hover, .pop button.is-on { background: #F3F7FF; }
+  .pop button.is-on { color: var(--blue); }
+  .pop-title { margin: 8px 10px 4px; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  .pop p { margin: 4px 10px 10px; font-size: 13px; line-height: 1.45; color: var(--text); font-weight: 500; }
+  .notif-item { padding: 8px 10px 10px; font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.4; }
+
+  .tagline {
+    margin: 2px 0 12px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #5E6D82;
+    letter-spacing: -0.01em;
+  }
+  .tagline b {
+    font-weight: 700;
+    color: #3E4E63;
+    border-bottom: 2.5px solid var(--orange);
+    padding-bottom: 0;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 198px;
+    padding: 18px 16px 26px;
+    border-radius: 22px;
+    background:
+      radial-gradient(120px 80px at 92% 18%, rgba(255, 166, 77, 0.18), transparent 70%),
+      linear-gradient(180deg, #F3F8FD 0%, #FFFFFF 78%);
+    border: 1px solid #E5F0F8;
+  }
+  .hero-copy { position: relative; z-index: 2; max-width: 64%; }
+  .hero h1 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.18;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .hero p {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: #7C8AA0;
+  }
+  .hero-art {
+    position: absolute;
+    right: -6px;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%);
+    mask-image: linear-gradient(90deg, transparent, #000 26%);
+  }
+  .hero-art svg { width: 100%; height: 100%; display: block; }
+
+  .search {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: -22px;
+    padding: 6px 6px 6px 12px;
+    background: #fff;
+    border: 1px solid #EEF2F6;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(30, 58, 95, 0.08);
+  }
+  .search-ico { color: #9AA8BA; flex: none; display: grid; }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--navy);
+    padding: 8px 0;
+  }
+  .search input::placeholder { color: #A0AEC0; font-weight: 500; }
+  .search-btn {
+    border: 0;
+    background: var(--orange);
+    color: #fff;
+    border-radius: 12px;
+    height: 42px;
+    padding: 0 14px;
+    font-size: 14.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .search-btn:hover { background: var(--orange-dark); }
+
+  .cats {
+    display: flex;
+    gap: 4px;
+    width: calc(100% + 28px);
+    margin: 14px -14px 0;
+    padding: 0 2px 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 5px;
+    border-radius: 999px;
+    border: 1px solid #E6EAF0;
+    background: #fff;
+    color: #3D4C61;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+  }
+  .cat svg { width: 13px; height: 13px; flex: none; }
+  .cat.is-on { border-color: #B9D0FF; background: #F3F7FF; color: var(--navy); }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 0 10px;
+    scroll-margin-top: 74px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .see-all {
+    border: 0;
+    background: none;
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 800;
+    padding: 0;
+  }
+  .list-sub { margin: -4px 0 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    background: #fff;
+    border: 1px solid #EEF2F6;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+  .photo {
+    width: 104px;
+    height: 118px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex: none;
+    background: #E7EEF6;
+  }
+  .card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .tick { width: 16px; height: 16px; flex: none; }
+  .oficio { margin-top: 1px; font-size: 12.5px; font-weight: 600; color: #A0AAB8; }
+  .rate { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
+  .stars { display: inline-flex; gap: 1px; }
+  .stars svg { width: 13px; height: 13px; }
+  .rate strong { font-size: 13px; font-weight: 800; }
+  .count { font-size: 12.5px; font-weight: 600; color: #A0AAB8; }
+  .where {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    color: #98A2B3;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .where svg { flex: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag {
+    background: var(--chip);
+    color: #556274;
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .quote {
+    margin-top: 10px;
+    width: 100%;
+    height: 40px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .quote:hover { background: var(--blue-dark); }
+  .quote:active, .search-btn:active, .cat:active { transform: scale(0.98); }
+
+  .empty {
+    background: #fff;
+    border: 1px solid #EEF2F6;
+    border-radius: 18px;
+    padding: 28px 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .empty h3 { margin: 10px 0 6px; font-size: 16px; }
+  .empty p { margin: 0; color: var(--text); font-size: 13.5px; font-weight: 500; line-height: 1.45; }
+  .empty button, .btn-primary, .btn-ghost {
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14.5px;
+  }
+  .btn-primary {
+    width: 100%;
+    height: 46px;
+    border: 0;
+    background: var(--blue);
+    color: #fff;
+    margin-top: 8px;
+  }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-join {
+    width: 100%;
+    height: 54px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--wa);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .btn-join:hover { background: #1EBE5A; }
+  .btn-ghost {
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--navy);
+    margin-top: 8px;
+  }
+  .linkish {
+    margin-top: 14px;
+    border: 0;
+    background: #F3F7FF;
+    color: var(--blue);
+    font-weight: 800;
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .trust {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 4px 0 0;
+  }
+  .trust li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: 0 0 auto;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #66768A;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .trust svg { flex: none; }
+
+  .page-title { margin: 8px 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.04em; }
+  .page-lead { margin: 0 0 12px; color: var(--text); font-size: 14px; font-weight: 500; }
+
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid #EEF2F6;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-top: 8px;
+  }
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #E8F0FF;
+    color: var(--blue);
+    flex: none;
+  }
+  .profile h2 { margin: 0; font-size: 18px; letter-spacing: -0.03em; }
+  .profile p { margin: 3px 0 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .menu-list {
+    margin-top: 12px;
+    background: #fff;
+    border: 1px solid #EEF2F6;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .menu-list button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px;
+    border: 0;
+    border-bottom: 1px solid #F1F4F8;
+    background: #fff;
+    color: var(--navy);
+    font-size: 14.5px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .menu-list button:last-child { border-bottom: 0; }
+  .menu-list button span { flex: 1; }
+  .menu-list .chev { color: #C5CED8; }
+
+  .pedido {
+    display: flex;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #EEF2F6;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .pedido img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex: none; background: #E7EEF6; }
+  .pedido h3 { margin: 0; font-size: 15px; }
+  .pedido p { margin: 3px 0 0; font-size: 13px; color: var(--text); font-weight: 500; }
+  .status {
+    display: inline-flex;
+    margin-top: 8px;
+    background: #E9F9EF;
+    color: #128A3E;
+    font-size: 11.5px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+
+  .view { display: none; padding-bottom: calc(var(--tab-h) + 28px); }
+  .view.is-on { display: block; }
+
+  .wa {
+    position: fixed;
+    right: 14px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    z-index: 46;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wa-label {
+    border: 0;
+    background: #fff;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 12px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(30, 58, 95, 0.14);
+  }
+  .wa-btn {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--wa);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+  }
+  .wa-btn:hover { background: #1EBE5A; }
+  .wa-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #FF3B30;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    border: 2px solid #fff;
+  }
+
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    height: var(--tab-h);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #fff;
+    border-top: 1px solid #EEF1F5;
+    box-shadow: 0 -4px 16px rgba(30, 58, 95, 0.04);
+  }
+  .tabbar-inner { height: 64px; width: min(520px, 100%); margin: 0 auto; display: flex; }
+  .tab {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: #A0AAB8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .tab.is-on { color: var(--blue); }
+  .tab svg { width: 22px; height: 22px; }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(16, 32, 51, 0.46);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .overlay[hidden] { display: none; }
+  .sheet {
+    width: min(520px, 100%);
+    max-height: min(88vh, 740px);
+    overflow: auto;
+    background: #fff;
+    border-radius: 22px 22px 0 0;
+    padding: 8px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .handle { width: 42px; height: 4px; border-radius: 99px; background: #E4E7EC; margin: 6px auto 12px; }
+  .sheet h3 { margin: 0 0 4px; font-size: 18px; letter-spacing: -0.03em; }
+  .sheet-lead { margin: 0 0 8px; color: var(--text); font-size: 13.5px; font-weight: 500; line-height: 1.45; }
+  .sheet-pro { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .sheet-pro img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
+  .sheet-pro strong { display: block; font-size: 14.5px; }
+  .sheet-pro span { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+  .lbl { display: block; margin: 12px 0 6px; font-size: 13px; font-weight: 800; }
+  .sheet input, .sheet textarea, .sheet select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .sheet textarea { min-height: 90px; resize: vertical; }
+  .form-error { margin: 8px 0 0; color: #D92D20; font-size: 13px; font-weight: 700; }
+  .more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 12px; }
+  .more-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 12px;
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 13.5px;
+  }
+  .ok-bubble {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #E9F9EF;
+    color: #128A3E;
+    display: grid;
+    place-items: center;
+    margin-bottom: 8px;
+  }
+  .faq details { border-bottom: 1px solid #F1F4F8; padding: 10px 0; }
+  .faq summary { cursor: pointer; font-weight: 800; font-size: 14px; }
+  .faq p { margin: 6px 0 2px; color: var(--text); font-size: 13.5px; font-weight: 500; line-height: 1.45; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--tab-h) + 64px);
+    transform: translateX(-50%);
+    z-index: 70;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 12px 14px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+
+  @media (hover: hover) {
+    .card { transition: transform .16s ease, box-shadow .16s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(30, 58, 95, 0.1); }
+  }
+
+  @media (min-width: 980px) {
+    .wrap { padding: 0 28px; }
+    .brand-name { font-size: 24px; }
+    .tagline { font-size: 15px; margin-bottom: 16px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      min-height: 240px;
+      padding: 28px 8px 32px 36px;
+    }
+    .hero-copy { max-width: 640px; }
+    .hero h1 { font-size: 40px; line-height: 1.12; }
+    .hero p { font-size: 16px; max-width: 460px; margin-top: 12px; }
+    .hero-art { position: relative; width: auto; height: 230px; right: auto; -webkit-mask-image: none; mask-image: none; }
+    .search { margin-top: -28px; max-width: 760px; margin-left: auto; margin-right: auto; padding-left: 16px; }
+    .cats { justify-content: center; flex-wrap: wrap; overflow: visible; width: auto; margin: 18px 0 0; padding: 0; }
+    .cat { height: 40px; padding: 0 14px; font-size: 13.5px; gap: 6px; }
+    .cat svg { width: 16px; height: 16px; }
+    .section-head h2 { font-size: 22px; }
+    .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+    .photo { width: 96px; height: 112px; }
+    .quote { margin-top: auto; }
+    .tags { margin-bottom: 10px; }
+    .trust { max-width: 760px; margin: 22px auto 0; }
+    .trust li { font-size: 13px; letter-spacing: 0; }
+    .view { padding-bottom: 12px; }
+    .tabbar { position: static; height: auto; box-shadow: none; }
+    .wa { bottom: 18px; right: 22px; }
+    .how-header {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .how-tab { display: none; }
+    .page-title { font-size: 28px; }
+  }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 20px; }
+    .loc span { max-width: 84px; }
+    .search-btn span { display: none; }
+    .search-btn { width: 42px; padding: 0; justify-content: center; }
+    .wa-label { display: none; }
+    .trust li { font-size: 9.5px; gap: 3px; }
+  }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap header-row">
+    <button class="brand" type="button" data-view="inicio" aria-label="Manos, inicio">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <g fill="#2F6FED">
+          <rect x="6.5" y="14" width="5" height="13" rx="2.5" transform="rotate(-12 9 20)"/>
+          <rect x="11.5" y="10" width="5" height="16" rx="2.5"/>
+          <rect x="17.2" y="12.2" width="4.6" height="13.5" rx="2.3" transform="rotate(8 19.5 19)"/>
+          <path d="M6 30.5c.4-4 3.4-6.6 7-5.6.2-2.2 1.6-3.8 3.6-4.2 2.4 1.6 4.6 2.2 7 1.6 1.2 2.4 3.2 3.8 5.6 4-1.6 5.2-6.2 9.2-12.6 9.2-5.8 0-10.2-3.4-10.6-5z"/>
+        </g>
+        <g fill="#FF7A1A">
+          <rect x="24.2" y="17.5" width="4.8" height="12" rx="2.4" transform="rotate(-8 26.6 23)"/>
+          <rect x="29.2" y="14.2" width="4.8" height="14.5" rx="2.4"/>
+          <rect x="34.6" y="16.8" width="4.6" height="12" rx="2.3" transform="rotate(10 37 23)"/>
+          <path d="M22.5 33c1-3.6 4-6 7.4-5 .6-1.8 2-3.2 3.8-3.4 2 1.2 4 1.4 5.8.6 1.4 2 2.2 4 1.6 6.2.6 3.8-2.2 8.4-8.2 9.4-6.2.8-11.4-2.8-11.6-7 .4-.4.8-.6 1.2-.8z"/>
+        </g>
+      </svg>
+      <span>
+        <span class="brand-name">Manos</span>
+        <span class="brand-city">- Mar del Plata</span>
+      </span>
+    </button>
+    <div class="tools">
+      <button class="how how-header" type="button" data-action="ayuda">¿Cómo funciona?</button>
+      <button class="loc" type="button" id="loc-btn" aria-expanded="false" aria-haspopup="listbox">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2F6FED" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+        <span id="loc-label">Mar del Plata</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="#98A2B3" d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button class="bell" type="button" id="bell-btn" aria-label="Avisos" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1E3A5F" d="M12 3a6 6 0 0 0-6 6v3.2L4.3 15a1 1 0 0 0 .8 1.6h13.8a1 1 0 0 0 .8-1.6L18 12.2V9a6 6 0 0 0-6-6zm0 18a2.4 2.4 0 0 0 2.3-1.6h-4.6A2.4 2.4 0 0 0 12 21z"/></svg>
+        <i class="dot" id="bell-dot" hidden></i>
+      </button>
+      <div class="pop" id="loc-pop" hidden></div>
+      <div class="pop" id="bell-pop" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="tagline" id="tagline">Carpinteros, plomeros y electricistas <b>cerca tuyo</b></p>
+
+    <section class="view is-on" id="view-inicio">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>¿Necesitás un profesional de confianza en Mar del Plata?</h1>
+          <p>Encontrá artesanos y técnicos verificados en tu barrio, pedí presupuesto gratis y sin compromiso.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 250 250" preserveAspectRatio="xMaxYMid meet">
+            <defs>
+              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#A9DDF8"/>
+                <stop offset="1" stop-color="#63C3EF"/>
+              </linearGradient>
+              <linearGradient id="blobB" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9FCBFF"/>
+                <stop offset="1" stop-color="#5AA6F6"/>
+              </linearGradient>
+              <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1E3A5F" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <path fill="url(#blobB)" d="M132 28c18-20 56-22 76-2 16 16 14 40-2 54 12 6 18 22 10 34-10 14-30 14-42 4-6 12-22 18-36 12-16-8-20-30-8-46-14-8-18-30-6-44 8-10 8-18 8-12z"/>
+            <path fill="#FF8A2A" d="M158 12c24-8 58 6 64 30 5 20-8 36-26 40 6 14-4 28-18 30-10-8-24-8-32 0-12-4-16-20-8-32 2-10-2-22 6-30 8-12 6-28 14-38z"/>
+            <g filter="url(#soft)" transform="translate(188 92)">
+              <circle r="17" fill="#fff"/>
+              <path fill="#FF8A2A" d="M-8 2c1-5 6-7 9-4l3 3-6 6-3-2c-2-1-3-2-3-3z"/>
+              <path d="M-7 6 7-8" stroke="#2F6FED" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M5-10 9-6" stroke="#2F6FED" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <path fill="#8FCB6A" d="M78 178c18-26 44-30 62-16 10-16 38-22 58-8 14-12 40-6 50 10 4 8 2 20-6 26H86c-6-2-10-4-8-12z"/>
+            <path fill="#C5E6A0" d="M96 170c14-12 32-14 44-4 12-10 30-10 42 0 12 4 24 2 32-4-2 12-14 20-32 20-16 6-30 4-44-2-14-2-28-4-42-10z"/>
+            <g>
+              <rect x="58" y="142" width="22" height="30" rx="1" fill="#F7EBDD"/>
+              <polygon points="56,142 69,128 82,142" fill="#E07A3D"/>
+              <rect x="82" y="132" width="18" height="40" fill="#EAD7C4"/>
+              <rect x="102" y="138" width="28" height="34" fill="#F8F1E6"/>
+              <polygon points="100,138 116,122 132,138" fill="#D4654A"/>
+              <rect x="136" y="108" width="16" height="64" fill="#F4E6D4"/>
+              <rect x="140" y="120" width="8" height="7" rx="1" fill="#7EB6E0"/>
+              <rect x="140" y="134" width="8" height="7" rx="1" fill="#7EB6E0"/>
+              <polygon points="132,108 144,90 156,108" fill="#E07A3D"/>
+              <rect x="142.5" y="80" width="3" height="12" fill="#5C6B80"/>
+              <rect x="156" y="136" width="26" height="36" fill="#E7D3BC"/>
+              <rect x="184" y="146" width="22" height="26" fill="#F8F1E6"/>
+              <polygon points="182,146 195,132 208,146" fill="#E07A3D"/>
+              <g fill="#8EC8EA">
+                <rect x="64" y="150" width="4" height="5"/>
+                <rect x="72" y="150" width="4" height="5"/>
+                <rect x="86" y="140" width="4" height="5"/>
+                <rect x="92" y="140" width="4" height="5"/>
+                <rect x="108" y="146" width="5" height="6"/>
+                <rect x="118" y="146" width="5" height="6"/>
+                <rect x="162" y="144" width="5" height="6"/>
+                <rect x="172" y="144" width="5" height="6"/>
+                <rect x="162" y="156" width="5" height="6"/>
+                <rect x="190" y="154" width="5" height="6"/>
+                <rect x="198" y="154" width="5" height="6"/>
+              </g>
+            </g>
+            <path d="M96 198c22 7 40-6 68-2s42 8 78 0v44H96z" fill="url(#sea)"/>
+            <path d="M110 208c20 5 34-6 60-2s34 6 64 2v32H110z" fill="#D7F1FC" opacity=".75"/>
+            <path fill="#fff" d="M118 206h14l-2.5 4h-9z"/>
+            <path stroke="#1E3A5F" stroke-width="1.4" d="M130 200v6"/>
+          </svg>
+        </div>
+      </div>
+
+      <form class="search js-search" role="search">
+        <span class="search-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <input type="text" name="q" placeholder="¿Qué necesitás arreglar?" aria-label="¿Qué necesitás arreglar?" autocomplete="off">
+        <button class="search-btn" type="submit"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 16l4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>Buscar</span></button>
+      </form>
+
+      <div class="cats" id="cats-inicio"></div>
+
+      <div class="section-head" id="resultados">
+        <h2 id="list-title">Profesionales destacados</h2>
+        <button class="see-all" type="button" id="see-all">Ver todos</button>
+      </div>
+      <p class="list-sub" id="list-sub" hidden></p>
+      <div id="list" class="list"></div>
+
+      <ul class="trust">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2F6FED" d="M12 2 4 5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5l-8-3z"/><path d="M8 12.2l2.4 2.4L16.2 9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Profesionales verificados
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#F47B20"/><path d="M12 7v6l4 2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Presupuesto gratis
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2F6FED" d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+          Opiniones reales
+        </li>
+      </ul>
+    </section>
+
+    <section class="view" id="view-explorar">
+      <h2 class="page-title" id="explorar-title">Explorar</h2>
+      <p class="page-lead">Todos los oficios disponibles en Mar del Plata.</p>
+      <form class="search js-search" role="search" style="margin-top:0">
+        <span class="search-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <input type="text" placeholder="¿Qué necesitás arreglar?" aria-label="Buscar oficio" autocomplete="off">
+        <button class="search-btn" type="submit"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 16l4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>Buscar</span></button>
+      </form>
+      <div class="cats" id="cats-explorar"></div>
+      <div class="section-head">
+        <h2 id="explorar-heading">Profesionales</h2>
+      </div>
+      <div id="list-explorar" class="list"></div>
+    </section>
+
+    <section class="view" id="view-pedidos">
+      <h2 class="page-title">Mis pedidos</h2>
+      <p class="page-lead">Los presupuestos que pediste aparecen acá.</p>
+      <div id="pedidos-body"></div>
+    </section>
+
+    <section class="view" id="view-perfil">
+      <h2 class="page-title">Perfil</h2>
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2" fill="#2F6FED"/><path fill="#2F6FED" d="M5 19c1.2-3 3.6-4.5 7-4.5S17.8 16 19 19v1H5v-1z"/></svg>
+        </div>
+        <div>
+          <h2>Vecino de Mar del Plata</h2>
+          <p>Pedí presupuestos sin crear una cuenta</p>
+        </div>
+      </div>
+      <div class="menu-list">
+        <button type="button" data-action="pro">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F47B20" d="M3 17.5 13 7.4l3.2 3.2L6.2 20.6 3 21.2z"/><path fill="#2F6FED" d="m14.2 6.2 2-2a1.5 1.5 0 0 1 2.1 0l1.5 1.5a1.5 1.5 0 0 1 0 2.1l-2 2z"/></svg>
+          <span>Soy profesional</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" data-action="pedidos">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2F6FED" d="M7 3h10a2 2 0 0 1 2 2v16l-7-3-7 3V5a2 2 0 0 1 2-2z"/></svg>
+          <span>Mis pedidos</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" data-action="ayuda">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2F6FED"/><path d="M9.2 9.2a2.8 2.8 0 1 1 3.6 2.7c-.6.2-1 .8-1 1.4V14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.6" r=".9" fill="#fff"/></svg>
+          <span>Ayuda</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="wa">
+  <button class="wa-label" type="button" id="wa-label">¿Hablemos por WhatsApp?</button>
+  <button class="wa-btn" type="button" id="wa-btn" aria-label="Abrir WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.4a10.1 10.1 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.05c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.63-.61-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.37.24-.26.64-.38.85-.38.21 0 .42 0 .6.01.19.01.45-.07.7.53.24.62.85 2.14.92 2.3.08.16.12.34.02.55-.1.21-.14.34-.28.52-.14.18-.3.4-.42.54-.14.16-.29.33-.12.64.16.31.73 1.2 1.57 1.94 1.08.96 1.98 1.26 2.29 1.4.31.14.49.12.67-.07.18-.19.77-.9.98-1.21.2-.31.41-.26.68-.16.28.1 1.75.82 2.05.97.3.15.5.22.57.34.08.12.08.7-.16 1.38z"/></svg>
+    <span class="wa-badge" id="wa-badge">1</span>
+  </button>
+</div>
+
+<nav class="tabbar" aria-label="Navegación">
+  <div class="tabbar-inner">
+    <button class="tab is-on" type="button" data-view="inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1v-9.4z"/></svg>
+      Inicio
+    </button>
+    <button class="tab" type="button" data-view="explorar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.8 15.8 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Explorar
+    </button>
+    <button class="tab" type="button" data-view="pedidos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2.5h10A2.5 2.5 0 0 1 19.5 5v16l-7.5-3.2L4.5 21V5A2.5 2.5 0 0 1 7 2.5z"/></svg>
+      Mis pedidos
+    </button>
+    <button class="tab" type="button" data-view="perfil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2" fill="currentColor"/><path fill="currentColor" d="M5 19.2c1.2-3.1 3.6-4.7 7-4.7s5.8 1.6 7 4.7v.8H5v-.8z"/></svg>
+      Perfil
+    </button>
+    <button class="how how-tab" type="button" data-action="ayuda">¿Cómo<br>funciona?</button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const WHATSAPP = "5492234472866";
+
+const CATS = [
+  { id: "carpinteria", label: "Carpintería", icon: "hammer" },
+  { id: "plomeria", label: "Plomería", icon: "wrench" },
+  { id: "electricidad", label: "Electricidad", icon: "bolt" },
+  { id: "pintura", label: "Pintura", icon: "roller" },
+  { id: "mas", label: "Más", icon: "grid" }
+];
+
+const MORE = [
+  { id: "pintura", label: "Pintura" },
+  { id: "gas", label: "Gas" },
+  { id: "herreria", label: "Herrería" },
+  { id: "jardineria", label: "Jardinería" },
+  { id: "aire", label: "Aire acondicionado" },
+  { id: "albanileria", label: "Albañilería" }
+];
+
+const BARRIOS = ["todos", "Playa Grande", "Los Troncos", "Güemes", "Centro", "La Perla", "Punta Mogotes"];
+
+const PROS = [
+  { id: "martin", name: "Martín González", oficio: "Carpintero", cat: "carpinteria", rating: 4.9, reviews: 127, barrio: "Playa Grande", tags: ["Muebles a medida", "Presupuesto en 24 hs"], photo: "https://images.pexels.com/photos/8447774/pexels-photo-8447774.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop", pos: "center", featured: true },
+  { id: "sergio", name: "Sergio Rivero", oficio: "Plomero", cat: "plomeria", rating: 4.8, reviews: 98, barrio: "Los Troncos", tags: ["Fugas y destapaciones", "Guardia 24 hs"], photo: "https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop", pos: "center", featured: true },
+  { id: "diego", name: "Diego Fernández", oficio: "Electricista", cat: "electricidad", rating: 4.7, reviews: 86, barrio: "Güemes", tags: ["Instalaciones", "Urgencias"], photo: "https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop", pos: "left center", featured: true },
+  { id: "laura", name: "Laura Benítez", oficio: "Pintora", cat: "pintura", rating: 4.9, reviews: 74, barrio: "La Perla", tags: ["Interiores", "Frentes"], photo: "https://images.pexels.com/photos/1669754/pexels-photo-1669754.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop", pos: "center", featured: false },
+  { id: "pablo", name: "Pablo Ruiz", oficio: "Carpintero", cat: "carpinteria", rating: 4.6, reviews: 54, barrio: "Centro", tags: ["Aberturas", "Deck"], photo: "https://images.unsplash.com/photo-1618090584176-7132b9911657?auto=format&fit=crop&w=800&h=900&q=80", pos: "center", featured: false },
+  { id: "marina", name: "Marina Costa", oficio: "Electricista", cat: "electricidad", rating: 4.9, reviews: 132, barrio: "Punta Mogotes", tags: ["Tableros", "Iluminación"], photo: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&h=900&q=80", pos: "center top", featured: false }
+];
+
+const CAT_LABEL = {
+  todas: "Profesionales",
+  carpinteria: "Carpintería",
+  plomeria: "Plomería",
+  electricidad: "Electricidad",
+  pintura: "Pintura",
+  gas: "Gas",
+  herreria: "Herrería",
+  jardineria: "Jardinería",
+  aire: "Aire acondicionado",
+  albanileria: "Albañilería"
+};
+
+const state = {
+  view: "inicio",
+  category: "todas",
+  query: "",
+  barrio: "todos",
+  pedidos: [],
+  notifs: [],
+  notifsRead: true
+};
+
+const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#F5A524" d="M10 1.6 12.4 7l5.8.5-4.4 3.8 1.4 5.6L10 14.2 4.8 16.9 6.2 11.3 1.8 7.5 7.6 7z"/></svg>';
+const TICK = '<svg class="tick" viewBox="0 0 16 16" aria-label="Verificado"><circle cx="8" cy="8" r="8" fill="#2F6FED"/><path d="M4.4 8.2 6.7 10.4 11.6 5.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PIN = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="#A0AAB8" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
+const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function icon(name) {
+  const paths = {
+    hammer: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F47B20" d="M14.2 3.2 20 6.4l-2.3 1.6-1.6-.9-5.3 5.3 1.8 1.8-1.5 1.5-1.8-1.8-3.8 3.8-2.2-2.2 3.8-3.8-1.7-1.7 1.5-1.5 1.7 1.7 5.3-5.3-1.1-1.7z"/></svg>',
+    wrench: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2F6FED" d="M21 6.8a4.6 4.6 0 0 1-6.3 4.3L7.2 18.6a2 2 0 0 1-2.8-2.8l7.5-7.5A4.6 4.6 0 0 1 16.4 3l-2.1 2.1 2.6 2.6L19.2 5.4A4.6 4.6 0 0 1 21 6.8z"/></svg>',
+    bolt: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F5B400" d="M13 2 4 14h7l-1 8 10-14h-7l0-6z"/></svg>',
+    roller: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="13" height="6" rx="1.5" fill="#F47B20"/><path fill="#F47B20" d="M16 6.2h3.2V10H17.4V7.4H16zM8.2 11h2.2v8H8.2z"/></svg>',
+    grid: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#98A2B3" d="M4 4h6.2v6.2H4V4zm9.8 0H20v6.2h-6.2V4zM4 13.8h6.2V20H4v-6.2zm9.8 0H20V20h-6.2v-6.2z"/></svg>'
+  };
+  return paths[name] || "";
+}
+
+function catButtons() {
+  return CATS.map((c) => `<button class="cat" type="button" data-cat="${c.id}">${icon(c.icon)}${c.label}</button>`).join("");
+}
+
+function matches(p, onlyFeatured) {
+  if (state.barrio !== "todos" && p.barrio !== state.barrio) return false;
+  if (state.category !== "todas" && state.category !== "mas" && p.cat !== state.category) return false;
+  if (state.query) {
+    const blob = `${p.name} ${p.oficio} ${p.barrio} ${p.tags.join(" ")}`.toLowerCase();
+    if (!blob.includes(state.query.toLowerCase())) return false;
+    return true;
+  }
+  if (onlyFeatured && state.category === "todas" && state.barrio === "todos") return p.featured;
+  return true;
+}
+
+function cardHTML(p) {
+  return `<article class="card">
+    <img class="photo" src="${p.photo}" alt="${esc(p.name)}, ${esc(p.oficio.toLowerCase())} en ${esc(p.barrio)}" style="object-position:${p.pos}" width="208" height="236">
+    <div class="card-body">
+      <div class="name">${esc(p.name)} ${TICK}</div>
+      <div class="oficio">${esc(p.oficio)}</div>
+      <div class="rate" aria-label="${p.rating} de 5, ${p.reviews} reseñas">
+        <span class="stars" aria-hidden="true">${STAR.repeat(5)}</span>
+        <strong>${p.rating.toFixed(1)}</strong>
+        <span class="count">(${p.reviews})</span>
+      </div>
+      <div class="where">${PIN} Mar del Plata • ${esc(p.barrio)}</div>
+      <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <button class="quote" type="button" data-quote="${p.id}">Pedir presupuesto ${ARROW}</button>
+    </div>
+  </article>`;
+}
+
+function emptyHTML(title, text) {
+  return `<div class="empty">
+    <svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#2F6FED" stroke-width="1.8"/><path d="M16.5 16.5 21 21" stroke="#F47B20" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <h3>${title}</h3>
+    <p>${text}</p>
+    <button class="linkish" type="button" id="clear-filters">Ver todos los destacados</button>
+  </div>`;
+}
+
+function renderLists() {
+  const home = PROS.filter((p) => matches(p, true));
+  const all = PROS.filter((p) => matches(p, false));
+  const homeEl = document.getElementById("list");
+  const expEl = document.getElementById("list-explorar");
+  homeEl.innerHTML = home.length ? home.map(cardHTML).join("") : emptyHTML("Nadie para esa búsqueda", "Probá con otro oficio o sacá el filtro de barrio.");
+  expEl.innerHTML = all.length ? all.map(cardHTML).join("") : emptyHTML("Sin resultados en esta zona", "Todavía no hay profesionales de ese oficio publicados acá.");
+
+  const filtered = state.category !== "todas" || state.query || state.barrio !== "todos";
+  const title = document.getElementById("list-title");
+  const see = document.getElementById("see-all");
+  const sub = document.getElementById("list-sub");
+  if (!filtered) {
+    title.textContent = "Profesionales destacados";
+    see.textContent = "Ver todos";
+    sub.hidden = true;
+  } else {
+    title.textContent = state.query ? "Resultados" : (CAT_LABEL[state.category] || "Profesionales");
+    see.textContent = "Limpiar";
+    sub.hidden = false;
+    sub.textContent = `${home.length} ${home.length === 1 ? "profesional" : "profesionales"}`;
+  }
+  document.getElementById("explorar-heading").textContent = filtered ? (state.query ? "Resultados" : (CAT_LABEL[state.category] || "Profesionales")) : "Profesionales";
+
+  document.querySelectorAll("[data-cat]").forEach((btn) => {
+    btn.classList.toggle("is-on", btn.dataset.cat === state.category);
+  });
+}
+
+function renderPedidos() {
+  const el = document.getElementById("pedidos-body");
+  if (!state.pedidos.length) {
+    el.innerHTML = `<div class="empty">
+      <svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2F6FED" d="M7 3h10a2 2 0 0 1 2 2v16l-7-3-7 3V5a2 2 0 0 1 2-2z"/></svg>
+      <h3>Todavía no tenés pedidos</h3>
+      <p>Cuando pidas un presupuesto, lo vas a ver en esta pantalla.</p>
+      <button class="linkish" type="button" data-view="inicio">Buscar un profesional</button>
+    </div>`;
+    return;
+  }
+  el.innerHTML = state.pedidos.map((ped) => `<article class="pedido">
+    <img src="${ped.pro.photo}" alt="">
+    <div>
+      <h3>${esc(ped.pro.name)}</h3>
+      <p>${esc(ped.pro.oficio)} · ${esc(ped.detail)}</p>
+      <span class="status">Esperando presupuesto</span>
+    </div>
+  </article>`).join("");
+}
+
+function renderChrome() {
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("is-on", v.id === "view-" + state.view));
+  document.querySelectorAll(".tab").forEach((t) => {
+    const on = t.dataset.view === state.view;
+    t.classList.toggle("is-on", on);
+    if (on) t.setAttribute("aria-current", "page");
+    else t.removeAttribute("aria-current");
+  });
+  document.getElementById("tagline").hidden = state.view !== "inicio";
+  document.getElementById("loc-label").textContent = state.barrio === "todos" ? "Mar del Plata" : state.barrio;
+  document.getElementById("bell-dot").hidden = state.notifsRead || !state.notifs.length;
+  const locPop = document.getElementById("loc-pop");
+  locPop.innerHTML = `<div class="pop-title">Zona</div>` + BARRIOS.map((b) => {
+    const label = b === "todos" ? "Mar del Plata" : b;
+    const on = state.barrio === b ? " is-on" : "";
+    return `<button type="button" data-barrio="${esc(b)}" class="${on.trim()}">${label}</button>`;
+  }).join("");
+  const bellPop = document.getElementById("bell-pop");
+  bellPop.innerHTML = state.notifs.length
+    ? `<div class="pop-title">Avisos</div>` + state.notifs.map((n) => `<div class="notif-item">${esc(n)}</div>`).join("")
+    : `<div class="pop-title">Avisos</div><p>No tenés notificaciones nuevas.</p>`;
+}
+
+function render() {
+  renderLists();
+  renderPedidos();
+  renderChrome();
+}
+
+function setView(view) {
+  state.view = view;
+  closePops();
+  closeSheet();
+  render();
+  window.scrollTo(0, 0);
+}
+
+function clearFilters() {
+  state.category = "todas";
+  state.query = "";
+  state.barrio = "todos";
+  document.querySelectorAll(".js-search input").forEach((el) => { el.value = ""; });
+  render();
+}
+
+function closePops() {
+  document.getElementById("loc-pop").hidden = true;
+  document.getElementById("bell-pop").hidden = true;
+  document.getElementById("loc-btn").setAttribute("aria-expanded", "false");
+  document.getElementById("bell-btn").setAttribute("aria-expanded", "false");
+}
+
+function openSheet(html) {
+  closePops();
+  const sheet = document.getElementById("sheet");
+  sheet.innerHTML = html;
+  document.getElementById("overlay").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeSheet() {
+  document.getElementById("overlay").hidden = true;
+  document.body.style.overflow = "";
+}
+
+function waLink(text) {
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+}
+
+function openWhatsApp(text) {
+  window.open(waLink(text), "_blank", "noopener");
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.hidden = true; }, 2800);
+}
+
+function openQuote(id) {
+  const p = PROS.find((x) => x.id === id);
+  openSheet(`
+    <div class="handle"></div>
+    <div class="sheet-pro">
+      <img src="${p.photo}" alt="">
+      <div><strong>${esc(p.name)}</strong><span>${esc(p.oficio)} · ${esc(p.barrio)}</span></div>
+    </div>
+    <h3 id="sheet-title">Pedir presupuesto</h3>
+    <p class="sheet-lead">Contale a ${esc(p.name.split(" ")[0])} qué necesitás. Es gratis y sin compromiso.</p>
+    <form id="quote-form">
+      <label class="lbl" for="q-detail">¿Qué hay que hacer?</label>
+      <textarea id="q-detail" name="detail" required placeholder="Ej.: cambiar la puerta de un placard y ajustar el marco"></textarea>
+      <label class="lbl" for="q-nombre">Tu nombre</label>
+      <input id="q-nombre" name="nombre" required placeholder="Tu nombre" autocomplete="name">
+      <label class="lbl" for="q-tel">WhatsApp</label>
+      <input id="q-tel" name="tel" required inputmode="tel" placeholder="223 000 0000" autocomplete="tel">
+      <p class="form-error" id="q-error" hidden></p>
+      <button class="btn-primary" type="submit">Pedir presupuesto</button>
+    </form>
+  `);
+  document.getElementById("quote-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const data = Object.fromEntries(new FormData(ev.target));
+    const detail = data.detail.trim();
+    const nombre = data.nombre.trim();
+    const tel = data.tel.trim();
+    const err = document.getElementById("q-error");
+    if (detail.length < 8) {
+      err.hidden = false;
+      err.textContent = "Contanos un poco más qué necesitás.";
+      return;
+    }
+    state.pedidos.unshift({ pro: p, detail, nombre, tel });
+    state.notifs.unshift(`${p.name.split(" ")[0]} recibió tu pedido de presupuesto.`);
+    state.notifsRead = false;
+    const text = `Hola ${p.name.split(" ")[0]}, soy ${nombre}. Te escribo desde Manos, en Mar del Plata. Necesito: ${detail}\nMi WhatsApp es ${tel}.`;
+    openSheet(`
+      <div class="handle"></div>
+      <div class="ok-bubble" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10" fill="none" stroke="#128A3E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 id="sheet-title">Pedido enviado a ${esc(p.name.split(" ")[0])}</h3>
+      <p class="sheet-lead">Quedó guardado en Mis pedidos. El siguiente paso es coordinar por WhatsApp.</p>
+      <a class="btn-primary" style="display:grid;place-items:center;text-decoration:none" href="${waLink(text)}" target="_blank" rel="noopener">Abrir WhatsApp</a>
+      <button class="btn-ghost" type="button" id="go-pedidos">Ver mis pedidos</button>
+    `);
+    document.getElementById("go-pedidos").addEventListener("click", () => setView("pedidos"));
+    render();
+  });
+}
+
+function openMore() {
+  openSheet(`
+    <div class="handle"></div>
+    <h3 id="sheet-title">Más oficios</h3>
+    <p class="sheet-lead">Elegí un rubro para ver quién trabaja en Mar del Plata.</p>
+    <div class="more-grid">
+      ${MORE.map((m) => `<button class="more-item" type="button" data-more="${m.id}">${icon(m.id === "pintura" ? "roller" : "wrench")}${esc(m.label)}</button>`).join("")}
+    </div>
+  `);
+}
+
+function openPro() {
+  openSheet(`
+    <div class="handle"></div>
+    <h3 id="sheet-title">Sumate a Manos - Mar del Plata</h3>
+    <form id="pro-form">
+      <label class="lbl" for="p-nombre">Nombre y apellido</label>
+      <input id="p-nombre" name="nombre" required placeholder="Tu nombre y apellido" autocomplete="name">
+      <label class="lbl" for="p-oficio">Oficio</label>
+      <select id="p-oficio" name="oficio" required>
+        <option value="" disabled selected>Elegí tu oficio</option>
+        <option>Carpintero</option>
+        <option>Plomero</option>
+        <option>Electricista</option>
+        <option>Otro</option>
+      </select>
+      <label class="lbl" for="p-barrio">Barrio</label>
+      <input id="p-barrio" name="barrio" required placeholder="Ej.: Güemes">
+      <label class="lbl" for="p-tel">WhatsApp</label>
+      <input id="p-tel" name="tel" required inputmode="tel" placeholder="223 000 0000" autocomplete="tel">
+      <label class="lbl" for="p-anos">Años de experiencia</label>
+      <input id="p-anos" name="anos" required inputmode="numeric" placeholder="Ej.: 8">
+      <label class="lbl" for="p-foto">Una foto de tu trabajo</label>
+      <input id="p-foto" name="foto" type="file" accept="image/*" required>
+      <p class="form-error" id="p-error" hidden></p>
+      <button class="btn-join" type="submit">Quiero sumarme gratis</button>
+    </form>
+  `);
+  document.getElementById("pro-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const form = ev.target;
+    const nombre = form.nombre.value.trim();
+    const oficio = form.oficio.value;
+    const barrio = form.barrio.value.trim();
+    const tel = form.tel.value.trim();
+    const anos = form.anos.value.trim();
+    const err = document.getElementById("p-error");
+    if (!form.foto.files.length) {
+      err.hidden = false;
+      err.textContent = "Subí una foto de tu trabajo.";
+      return;
+    }
+    const text = `Hola Manos, soy ${nombre}, soy ${oficio} de ${barrio}, quiero sumarme. Mi WhatsApp es ${tel}. Tengo ${anos} años de experiencia.`;
+    openWhatsApp(text);
+    openSheet(`
+      <div class="handle"></div>
+      <div class="ok-bubble" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10" fill="none" stroke="#128A3E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 id="sheet-title">Listo, capo. En 24hs te contactamos para verificarte y activarte.</h3>
+    `);
+  });
+}
+
+function openHelp() {
+  openSheet(`
+    <div class="handle"></div>
+    <h3 id="sheet-title">Ayuda</h3>
+    <div class="faq">
+      <details open><summary>¿El presupuesto tiene costo?</summary><p>No. Pedir presupuesto en Manos es gratis y sin compromiso.</p></details>
+      <details><summary>¿Cómo coordino el trabajo?</summary><p>Elegís al profesional y siguen la charla por WhatsApp para fecha, materiales y precio.</p></details>
+      <details><summary>¿Quiénes figuran en Manos?</summary><p>Artesanos y técnicos de Mar del Plata, con oficio, barrio y opiniones de vecinos.</p></details>
+    </div>
+    <button class="btn-ghost" type="button" id="close-help">Cerrar</button>
+  `);
+  document.getElementById("close-help").addEventListener("click", closeSheet);
+}
+
+document.getElementById("cats-inicio").innerHTML = catButtons();
+document.getElementById("cats-explorar").innerHTML = catButtons();
+
+document.addEventListener("click", (e) => {
+  const quote = e.target.closest("[data-quote]");
+  if (quote) {
+    const p = PROS.find((x) => x.id === quote.dataset.quote);
+    const need = state.query.trim() || p.tags[0].toLowerCase();
+    openWhatsApp(`Hola, vi tu perfil en Manos y quiero pedirte un presupuesto para ${need}. ¿Estás disponible?`);
+    return;
+  }
+
+  const more = e.target.closest("[data-more]");
+  if (more) {
+    state.category = more.dataset.more;
+    closeSheet();
+    state.view = "inicio";
+    render();
+    document.getElementById("resultados").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+
+  const cat = e.target.closest("[data-cat]");
+  if (cat) {
+    if (cat.dataset.cat === "mas") { openMore(); return; }
+    state.category = state.category === cat.dataset.cat ? "todas" : cat.dataset.cat;
+    render();
+    return;
+  }
+
+  const viewBtn = e.target.closest("[data-view]");
+  if (viewBtn) { setView(viewBtn.dataset.view); return; }
+
+  if (e.target.closest("#see-all")) {
+    const filtered = state.category !== "todas" || state.query || state.barrio !== "todos";
+    if (filtered) clearFilters();
+    else setView("explorar");
+    return;
+  }
+
+  if (e.target.closest("#clear-filters")) { clearFilters(); setView("inicio"); return; }
+
+  const action = e.target.closest("[data-action]");
+  if (action) {
+    if (action.dataset.action === "pro") openPro();
+    if (action.dataset.action === "pedidos") setView("pedidos");
+    if (action.dataset.action === "ayuda") openHelp();
+    return;
+  }
+
+  const barrioBtn = e.target.closest("[data-barrio]");
+  if (barrioBtn) {
+    state.barrio = barrioBtn.dataset.barrio;
+    closePops();
+    render();
+    return;
+  }
+
+  if (e.target.closest("#loc-btn")) {
+    const pop = document.getElementById("loc-pop");
+    const open = pop.hidden;
+    closePops();
+    pop.hidden = !open;
+    document.getElementById("loc-btn").setAttribute("aria-expanded", String(open));
+    return;
+  }
+  if (e.target.closest("#bell-btn")) {
+    const pop = document.getElementById("bell-pop");
+    const open = pop.hidden;
+    closePops();
+    pop.hidden = !open;
+    document.getElementById("bell-btn").setAttribute("aria-expanded", String(open));
+    if (open) { state.notifsRead = true; document.getElementById("bell-dot").hidden = true; }
+    return;
+  }
+  if (!e.target.closest(".pop")) closePops();
+});
+
+document.querySelectorAll(".js-search").forEach((form) => {
+  const input = form.querySelector("input");
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    state.query = input.value.trim();
+    document.querySelectorAll(".js-search input").forEach((el) => { if (el !== input) el.value = state.query; });
+    render();
+    const anchor = document.getElementById(state.view === "explorar" ? "explorar-heading" : "resultados");
+    anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  input.addEventListener("input", () => {
+    state.query = input.value.trim();
+    document.querySelectorAll(".js-search input").forEach((el) => { if (el !== input) el.value = state.query; });
+    render();
+  });
+});
+
+document.getElementById("overlay").addEventListener("click", (e) => {
+  if (e.target.id === "overlay") closeSheet();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSheet(); closePops(); } });
+
+document.getElementById("wa-btn").addEventListener("click", () => {
+  document.getElementById("wa-badge").hidden = true;
+  openWhatsApp("Hola Manos, quiero pedir un presupuesto");
+});
+document.getElementById("wa-label").addEventListener("click", () => document.getElementById("wa-btn").click());
+
+render();
+</script>
+</body>
+</html>
