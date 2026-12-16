@@ -984,6 +984,8 @@
 
 <script>
 const WHATSAPP = "5492234472866";
+const SUPABASE_URL = "https://jpaaipgdhzishlirofey.supabase.co";
+const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpwYWFpcGdkaHppc2hsaXJvZmV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTI4NDksImV4cCI6MjExMzAyODg0OX0.US8tJyxocPb-YRhdZ3WibGsKKD6itD4gnwORRFYypOI";
 
 const CATS = [
   { id: "carpinteria", label: "Carpintería", icon: "hammer" },
@@ -1033,7 +1035,8 @@ const state = {
   barrio: "todos",
   pedidos: [],
   notifs: [],
-  notifsRead: true
+  notifsRead: true,
+  approved: []
 };
 
 const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#F5A524" d="M10 1.6 12.4 7l5.8.5-4.4 3.8 1.4 5.6L10 14.2 4.8 16.9 6.2 11.3 1.8 7.5 7.6 7z"/></svg>';
@@ -1099,8 +1102,41 @@ function emptyHTML(title, text) {
   </div>`;
 }
 
+function oficioCat(oficio) {
+  const text = String(oficio || "").toLowerCase();
+  if (text.includes("carpinter")) return "carpinteria";
+  if (text.includes("plom")) return "plomeria";
+  if (text.includes("electric")) return "electricidad";
+  if (text.includes("pint")) return "pintura";
+  return "mas";
+}
+
+function mapApproved(row) {
+  const cat = oficioCat(row.oficio);
+  const sample = PROS.find((p) => p.cat === cat) || PROS[0];
+  const years = row.experiencia;
+  return {
+    id: "sb-" + row.id,
+    name: row.nombre || "",
+    oficio: row.oficio || "",
+    cat,
+    rating: 5,
+    reviews: 1,
+    barrio: row.barrio || "",
+    tags: [years === 1 || years === "1" ? "1 año de experiencia" : `${years} años de experiencia`],
+    photo: sample.photo,
+    pos: "center",
+    featured: true
+  };
+}
+
+function findPro(id) {
+  return state.approved.find((p) => p.id === id) || PROS.find((p) => p.id === id);
+}
+
 function renderLists() {
-  const home = PROS.filter((p) => matches(p, true));
+  const homeSource = state.approved.length ? state.approved : PROS;
+  const home = homeSource.filter((p) => matches(p, !state.approved.length));
   const all = PROS.filter((p) => matches(p, false));
   const homeEl = document.getElementById("list");
   const expEl = document.getElementById("list-explorar");
@@ -1318,7 +1354,7 @@ function openPro() {
       <button class="btn-join" type="submit">Quiero sumarme gratis</button>
     </form>
   `);
-  document.getElementById("pro-form").addEventListener("submit", (ev) => {
+  document.getElementById("pro-form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const form = ev.target;
     const nombre = form.nombre.value.trim();
@@ -1333,6 +1369,37 @@ function openPro() {
       return;
     }
     const text = `Hola Manos, soy ${nombre}, soy ${oficio} de ${barrio}, quiero sumarme. Mi WhatsApp es ${tel}. Tengo ${anos} años de experiencia.`;
+    const experiencia = /^\d+$/.test(anos) ? Number(anos) : anos;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/profesionales`, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_ANON,
+          Authorization: `Bearer ${SUPABASE_ANON}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({
+          nombre,
+          oficio,
+          barrio,
+          whatsapp: tel,
+          experiencia,
+          aprobado: false
+        })
+      });
+      if (!res.ok) {
+        err.hidden = false;
+        err.textContent = "No se pudo guardar en Manos. Igual te abrimos WhatsApp.";
+        openWhatsApp(text);
+        return;
+      }
+    } catch (e) {
+      err.hidden = false;
+      err.textContent = "No se pudo guardar en Manos. Igual te abrimos WhatsApp.";
+      openWhatsApp(text);
+      return;
+    }
     openWhatsApp(text);
     openSheet(`
       <div class="handle"></div>
@@ -1362,7 +1429,7 @@ document.getElementById("cats-explorar").innerHTML = catButtons();
 document.addEventListener("click", (e) => {
   const quote = e.target.closest("[data-quote]");
   if (quote) {
-    const p = PROS.find((x) => x.id === quote.dataset.quote);
+    const p = findPro(quote.dataset.quote);
     const need = state.query.trim() || p.tags[0].toLowerCase();
     openWhatsApp(`Hola, vi tu perfil en Manos y quiero pedirte un presupuesto para ${need}. ¿Estás disponible?`);
     return;
@@ -1463,6 +1530,24 @@ document.getElementById("wa-btn").addEventListener("click", () => {
 document.getElementById("wa-label").addEventListener("click", () => document.getElementById("wa-btn").click());
 
 render();
+
+async function loadApproved() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/profesionales?select=id,nombre,oficio,barrio,whatsapp,experiencia,aprobado&aprobado=eq.true`, {
+      headers: {
+        apikey: SUPABASE_ANON,
+        Authorization: `Bearer ${SUPABASE_ANON}`
+      }
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (!Array.isArray(rows) || !rows.length) return;
+    state.approved = rows.map(mapApproved);
+    render();
+  } catch (e) {}
+}
+
+loadApproved();
 </script>
 </body>
 </html>
