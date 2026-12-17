@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Manos: carpinteros, plomeros y electricistas verificados en Mar del Plata. Pedí presupuesto gratis y coordiná por WhatsApp.">
 <title>Manos — Profesionales en Mar del Plata</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Cpath fill='%232F6FED' d='M7 18c0-4 3-6 6-5 1-3 3-4 5-3v8c2 1 3 3 2 5-2 3-7 5-11 3-2-2-2-5-2-8z'/%3E%3Cpath fill='%23FF7A1A' d='M16 16c1-3 4-4 6-3 1 2 2 3 4 3 0 4-3 8-8 8-2 0-3-1-4-2 1 0 3-1 2-6z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -56,10 +57,8 @@
     gap: 10px;
     padding: 10px 0 8px;
   }
-  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; background: none; border: 0; padding: 0; color: inherit; text-align: left; }
-  .logo-mark { width: 40px; height: 40px; flex: none; }
-  .brand-name { display: block; font-size: 22px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: var(--navy); }
-  .brand-city { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; }
+  .brand { display: flex; align-items: center; min-width: 0; background: none; border: 0; padding: 0; color: inherit; text-align: left; }
+  .brand-logo { display: block; height: 68px; width: auto; max-width: 34vw; object-fit: contain; }
 
   .tools { position: relative; display: flex; align-items: center; gap: 8px; flex: none; }
   .loc, .bell {
@@ -671,8 +670,12 @@
     padding: 4px 8px;
   }
 
-  .view { display: none; padding-bottom: calc(var(--tab-h) + 28px); }
+  .view { display: none; padding-bottom: 8px; }
   .view.is-on { display: block; }
+
+  .site-foot { display: flex; justify-content: center; padding: 18px 16px calc(var(--tab-h) + 78px); }
+  .site-foot button { background: none; border: 0; padding: 0; }
+  .foot-logo { display: block; height: 48px; width: auto; }
 
   .wa {
     position: fixed;
@@ -680,10 +683,17 @@
     bottom: calc(72px + env(safe-area-inset-bottom));
     z-index: 46;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-end;
     gap: 8px;
+    pointer-events: none;
   }
+  .wa-label, .wa-btn { pointer-events: auto; text-decoration: none; }
   .wa-label {
+    display: block;
+    max-width: 168px;
+    line-height: 1.25;
+    text-align: right;
     border: 0;
     background: #fff;
     color: var(--navy);
@@ -706,6 +716,10 @@
     box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
   }
   .wa-btn:hover { background: #1EBE5A; }
+  @media (max-width: 979px) {
+    .wa-label { display: none; }
+    .quote { width: calc(100% - 52px); align-self: flex-start; }
+  }
   .wa-badge {
     position: absolute;
     top: -2px;
@@ -842,7 +856,11 @@
 
   @media (min-width: 980px) {
     .wrap { padding: 0 28px; }
-    .brand-name { font-size: 24px; }
+    .brand-logo { height: 84px; max-width: 120px; }
+    .site-foot { padding: 28px 16px 28px; }
+    .foot-logo { height: 56px; }
+    .wa { flex-direction: row; align-items: center; }
+    .wa-label { display: none; }
     .tagline { font-size: 15px; margin-bottom: 16px; }
     .hero {
       display: grid;
@@ -895,12 +913,19 @@
     .page-title { font-size: 28px; }
   }
 
+  @media (min-width: 980px) and (max-width: 1440px) {
+    .list { padding-right: 72px; }
+  }
+
+  @media (min-width: 1500px) {
+    .wa-label { display: inline-block; max-width: none; text-align: left; }
+  }
+
   @media (max-width: 380px) {
     .hero h1 { font-size: 20px; }
     .loc span { max-width: 84px; }
     .search-btn span { display: none; }
     .search-btn { width: 42px; padding: 0; justify-content: center; }
-    .wa-label { display: none; }
     .trust li { font-size: 9.5px; gap: 3px; }
   }
 </style>
@@ -910,24 +935,7 @@
   <div class="wrap">
   <div class="header-row">
     <button class="brand" type="button" data-view="inicio" aria-label="Manos, inicio">
-      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <g fill="#2F6FED">
-          <rect x="6.5" y="14" width="5" height="13" rx="2.5" transform="rotate(-12 9 20)"/>
-          <rect x="11.5" y="10" width="5" height="16" rx="2.5"/>
-          <rect x="17.2" y="12.2" width="4.6" height="13.5" rx="2.3" transform="rotate(8 19.5 19)"/>
-          <path d="M6 30.5c.4-4 3.4-6.6 7-5.6.2-2.2 1.6-3.8 3.6-4.2 2.4 1.6 4.6 2.2 7 1.6 1.2 2.4 3.2 3.8 5.6 4-1.6 5.2-6.2 9.2-12.6 9.2-5.8 0-10.2-3.4-10.6-5z"/>
-        </g>
-        <g fill="#FF7A1A">
-          <rect x="24.2" y="17.5" width="4.8" height="12" rx="2.4" transform="rotate(-8 26.6 23)"/>
-          <rect x="29.2" y="14.2" width="4.8" height="14.5" rx="2.4"/>
-          <rect x="34.6" y="16.8" width="4.6" height="12" rx="2.3" transform="rotate(10 37 23)"/>
-          <path d="M22.5 33c1-3.6 4-6 7.4-5 .6-1.8 2-3.2 3.8-3.4 2 1.2 4 1.4 5.8.6 1.4 2 2.2 4 1.6 6.2.6 3.8-2.2 8.4-8.2 9.4-6.2.8-11.4-2.8-11.6-7 .4-.4.8-.6 1.2-.8z"/>
-        </g>
-      </svg>
-      <span>
-        <span class="brand-name">Manos</span>
-        <span class="brand-city">- Mar del Plata</span>
-      </span>
+      <img class="brand-logo" src="logo.png" alt="Manos">
     </button>
     <div class="tools">
       <button class="pro-header" type="button" data-action="pro">Soy profesional</button>
@@ -1113,12 +1121,18 @@
   </div>
 </main>
 
+<footer class="site-foot">
+  <button type="button" data-view="inicio" aria-label="Manos, inicio">
+    <img class="foot-logo" src="logo.png" alt="Manos">
+  </button>
+</footer>
+
 <div class="wa">
-  <button class="wa-label" type="button" id="wa-label">¿Hablemos por WhatsApp?</button>
-  <button class="wa-btn" type="button" id="wa-btn" aria-label="Abrir WhatsApp">
+  <a class="wa-label" id="wa-label" href="https://wa.me/5492234472866?text=Hola%20Manos%2C%20necesito%20ayuda.%20Entr%C3%A9%20a%20la%20p%C3%A1gina%20y%20quiero%20consultar%20algo." target="_blank" rel="noopener">¿Hablemos por WhatsApp?</a>
+  <a class="wa-btn" id="wa-btn" href="https://wa.me/5492234472866?text=Hola%20Manos%2C%20necesito%20ayuda.%20Entr%C3%A9%20a%20la%20p%C3%A1gina%20y%20quiero%20consultar%20algo." target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
     <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.4a10.1 10.1 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.05c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.63-.61-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.37.24-.26.64-.38.85-.38.21 0 .42 0 .6.01.19.01.45-.07.7.53.24.62.85 2.14.92 2.3.08.16.12.34.02.55-.1.21-.14.34-.28.52-.14.18-.3.4-.42.54-.14.16-.29.33-.12.64.16.31.73 1.2 1.57 1.94 1.08.96 1.98 1.26 2.29 1.4.31.14.49.12.67-.07.18-.19.77-.9.98-1.21.2-.31.41-.26.68-.16.28.1 1.75.82 2.05.97.3.15.5.22.57.34.08.12.08.7-.16 1.38z"/></svg>
     <span class="wa-badge" id="wa-badge">1</span>
-  </button>
+  </a>
 </div>
 
 <nav class="tabbar" aria-label="Navegación">
@@ -2334,9 +2348,10 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeShe
 
 document.getElementById("wa-btn").addEventListener("click", () => {
   document.getElementById("wa-badge").hidden = true;
-  openWhatsApp("Hola Manos, quiero pedir un presupuesto");
 });
-document.getElementById("wa-label").addEventListener("click", () => document.getElementById("wa-btn").click());
+document.getElementById("wa-label").addEventListener("click", () => {
+  document.getElementById("wa-badge").hidden = true;
+});
 
 render();
 
