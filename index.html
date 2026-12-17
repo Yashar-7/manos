@@ -1080,8 +1080,8 @@
     <section class="view" id="view-perfil">
       <h2 class="page-title">Perfil</h2>
       <div class="perfil-actions">
-        <button class="perfil-main perfil-edit" type="button" data-action="editar">Editar mi perfil</button>
-        <button class="perfil-main perfil-delete" type="button" data-action="eliminar">Eliminar mi perfil</button>
+        <button class="perfil-main perfil-edit" type="button" id="btn-editar-perfil">Editar mi perfil</button>
+        <button class="perfil-main perfil-delete" type="button" id="btn-eliminar-perfil">Eliminar mi perfil</button>
       </div>
       <div class="profile">
         <div class="avatar" aria-hidden="true">
@@ -1780,6 +1780,7 @@ function openPro() {
         })
       });
       if (!res.ok) throw new Error("save");
+      rememberWhatsapp(tel);
       const created = await res.json();
       const row = Array.isArray(created) ? created[0] : created;
       let photosOk = false;
@@ -1807,6 +1808,50 @@ function openPro() {
 }
 
 const ELIMINADO = "Tu perfil fue eliminado de Manos. Gracias por haber sido parte de Manos.";
+const WA_KEY = "manos-whatsapp";
+const WA_MISSING = "No encontramos un perfil con ese WhatsApp. Revisá el número o registrate como nuevo profesional.";
+
+function savedWhatsapp() {
+  try { return localStorage.getItem(WA_KEY) || ""; } catch (e) { return ""; }
+}
+
+function rememberWhatsapp(tel) {
+  try { if (tel) localStorage.setItem(WA_KEY, tel); } catch (e) {}
+}
+
+function forgetWhatsapp() {
+  try { localStorage.removeItem(WA_KEY); } catch (e) {}
+}
+
+async function folderPaths(id) {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/${FOTO_BUCKET}`, {
+      method: "POST",
+      headers: sbHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ prefix: id + "/", limit: 100 })
+    });
+    if (!res.ok) return [];
+    const rows = await res.json();
+    if (!Array.isArray(rows)) return [];
+    return rows.filter((item) => item && item.name).map((item) => id + "/" + item.name);
+  } catch (e) {
+    return [];
+  }
+}
+
+async function removeProfesional(row) {
+  const listed = await folderPaths(row.id);
+  const paths = photoPaths(row).concat(listed).filter((path, i, all) => path && all.indexOf(path) === i);
+  await deleteStored(paths);
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/profesionales?id=eq.${encodeURIComponent(row.id)}`, {
+    method: "DELETE",
+    headers: sbHeaders({ Prefer: "return=minimal" })
+  });
+  if (!res.ok) throw new Error("delete");
+  state.approved = state.approved.filter((p) => p.id !== "sb-" + row.id);
+  if (savedWhatsapp().replace(/\D/g, "") === String(row.whatsapp || "").replace(/\D/g, "")) forgetWhatsapp();
+  render();
+}
 
 function photoPaths(row) {
   const paths = [];
@@ -1820,23 +1865,25 @@ function photoPaths(row) {
 }
 
 function openDeleteConfirm() {
+  const saved = savedWhatsapp();
   openSheet(`
     <div class="handle"></div>
     <h3 id="sheet-title">¿Estás seguro que querés eliminar tu perfil de Manos?</h3>
-    <label class="lbl" for="d-tel">WhatsApp</label>
-    <input id="d-tel" inputmode="tel" placeholder="223 000 0000" autocomplete="tel">
+    ${saved ? "" : `<label class="lbl" for="d-tel">Escribí el WhatsApp con el que te registraste</label>
+    <input id="d-tel" inputmode="tel" placeholder="223 000 0000" autocomplete="tel">`}
     <p class="form-error" id="d-error" hidden></p>
     <button class="btn-danger" type="button" id="d-yes">Sí, eliminar</button>
     <button class="btn-ghost" type="button" id="d-no">Cancelar</button>
   `);
   document.getElementById("d-no").addEventListener("click", closeSheet);
   document.getElementById("d-yes").addEventListener("click", async () => {
-    const tel = document.getElementById("d-tel").value.trim();
+    const typed = document.getElementById("d-tel");
+    const tel = (saved || (typed ? typed.value : "")).trim();
     const err = document.getElementById("d-error");
     const btn = document.getElementById("d-yes");
     if (!tel) {
       err.hidden = false;
-      err.textContent = "Escribí tu WhatsApp para encontrar el perfil.";
+      err.textContent = "Escribí el WhatsApp con el que te registraste";
       return;
     }
     err.hidden = true;
@@ -1845,18 +1892,11 @@ function openDeleteConfirm() {
       const row = await findByWhatsapp(tel);
       if (!row) {
         err.hidden = false;
-        err.textContent = "No encontramos un perfil con ese WhatsApp.";
+        err.textContent = WA_MISSING;
         btn.disabled = false;
         return;
       }
-      await deleteStored(photoPaths(row));
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/profesionales?id=eq.${encodeURIComponent(row.id)}`, {
-        method: "DELETE",
-        headers: sbHeaders()
-      });
-      if (!res.ok) throw new Error("delete");
-      state.approved = state.approved.filter((p) => p.id !== "sb-" + row.id);
-      render();
+      await removeProfesional(row);
       okSheet(ELIMINADO);
     } catch (e) {
       err.hidden = false;
@@ -1866,14 +1906,14 @@ function openDeleteConfirm() {
   });
 }
 
-function openEditLookup() {
+function openWhatsappPrompt(message) {
   openSheet(`
     <div class="handle"></div>
-    <h3 id="sheet-title">Editá tu perfil</h3>
+    <h3 id="sheet-title">Escribí el WhatsApp con el que te registraste</h3>
     <form id="lookup-form">
       <label class="lbl" for="l-tel">WhatsApp</label>
       <input id="l-tel" name="tel" required inputmode="tel" placeholder="223 000 0000" autocomplete="tel">
-      <p class="form-error" id="l-error" hidden></p>
+      <p class="form-error" id="l-error" ${message ? "" : "hidden"}>${message ? esc(message) : ""}</p>
       <button class="btn-primary" type="submit">Ver mi perfil</button>
     </form>
   `);
@@ -1888,10 +1928,11 @@ function openEditLookup() {
       const row = await findByWhatsapp(tel);
       if (!row) {
         err.hidden = false;
-        err.textContent = "No encontramos un perfil con ese WhatsApp.";
+        err.textContent = WA_MISSING;
         btn.disabled = false;
         return;
       }
+      rememberWhatsapp(tel);
       openEdit(row);
     } catch (e) {
       err.hidden = false;
@@ -1899,6 +1940,26 @@ function openEditLookup() {
       btn.disabled = false;
     }
   });
+}
+
+async function openEditLookup() {
+  const saved = savedWhatsapp();
+  if (!saved) {
+    openWhatsappPrompt();
+    return;
+  }
+  openSheet(`<div class="handle"></div><h3 id="sheet-title">Editá tu perfil</h3><p class="sheet-lead">Abriendo tu perfil…</p>`);
+  try {
+    const row = await findByWhatsapp(saved);
+    if (!row) {
+      forgetWhatsapp();
+      openWhatsappPrompt(WA_MISSING);
+      return;
+    }
+    openEdit(row);
+  } catch (e) {
+    openWhatsappPrompt("No se pudo leer el perfil. Probá de nuevo.");
+  }
 }
 
 function openEdit(row) {
@@ -2026,6 +2087,7 @@ function openEdit(row) {
       }
       const saved = await patchProfesional(row.id, payload);
       if (!saved.ok) throw new Error("save");
+      rememberWhatsapp(payload.whatsapp);
       const photosSaved = uploaded && saved.photos;
       if (photosSaved) await deleteStored(removed);
       okSheet(GUARDADO, photosSaved || !changedPhotos ? "" : `<p class="form-error">No se pudieron guardar las fotos.</p>`);
@@ -2111,8 +2173,6 @@ document.addEventListener("click", (e) => {
   const action = e.target.closest("[data-action]");
   if (action) {
     if (action.dataset.action === "pro") openPro();
-    if (action.dataset.action === "editar") openEditLookup();
-    if (action.dataset.action === "eliminar") openDeleteConfirm();
     if (action.dataset.action === "pedidos") setView("pedidos");
     if (action.dataset.action === "ayuda") openHelp();
     return;
@@ -2193,6 +2253,15 @@ async function loadApproved() {
     render();
   } catch (e) {}
 }
+
+document.getElementById("btn-editar-perfil").addEventListener("click", (e) => {
+  e.stopPropagation();
+  openEditLookup();
+});
+document.getElementById("btn-eliminar-perfil").addEventListener("click", (e) => {
+  e.stopPropagation();
+  openDeleteConfirm();
+});
 
 loadApproved();
 </script>

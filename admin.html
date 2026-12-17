@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Manos — Aprobaciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E3A5F;
+    --blue: #2F6FED;
+    --orange: #F47B20;
+    --line: #E7ECF2;
+    --muted: #8B97A8;
+    --canvas: #F5F7FB;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    background: var(--canvas);
+    color: var(--navy);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 16px;
+  }
+  header strong { display: block; font-size: 20px; letter-spacing: -0.04em; }
+  header span { color: var(--muted); font-size: 13px; font-weight: 600; }
+  main { width: min(640px, 100%); margin: 0 auto; padding: 16px 16px 40px; }
+  .gate {
+    margin-top: 18vh;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 16px;
+  }
+  h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.04em; }
+  p { margin: 0; color: #5C6B80; font-weight: 600; line-height: 1.4; }
+  label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 800; }
+  input {
+    width: 100%;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #F8FAFC;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--navy);
+  }
+  button { font: inherit; cursor: pointer; }
+  .go, .ok, .no {
+    width: 100%;
+    height: 52px;
+    border: 0;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .go { margin-top: 14px; background: var(--orange); color: #fff; }
+  .err { margin: 10px 0 0; color: #D92D20; font-size: 13px; font-weight: 700; }
+  h2 { margin: 18px 0 10px; font-size: 18px; letter-spacing: -0.03em; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card h3 { margin: 0; font-size: 17px; }
+  .meta { margin: 4px 0 0; color: #5C6B80; font-size: 14px; font-weight: 600; }
+  .pics { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
+  .pics img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; background: #E7EEF6; flex: none; }
+  .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .ok { background: var(--blue); color: #fff; }
+  .no { background: #fff; color: #D92D20; border: 1.5px solid #F5C2BE; }
+  .empty { color: var(--muted); font-weight: 600; }
+  .card .err { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Manos</strong>
+  <span>Aprobaciones</span>
+</header>
+<main id="app"></main>
+<script>
+const SUPABASE_URL = "https://jpaaipgdhzishlirofey.supabase.co";
+const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpwYWFpcGdkaHppc2hsaXJvZmV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTI4NDksImV4cCI6MjExMzAyODg0OX0.US8tJyxocPb-YRhdZ3WibGsKKD6itD4gnwORRFYypOI";
+const PASS = "manos2026";
+const BUCKET = "fotos-profesionales";
+
+function headers(extra) {
+  return Object.assign({
+    apikey: SUPABASE_ANON,
+    Authorization: "Bearer " + SUPABASE_ANON
+  }, extra || {});
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function works(value) {
+  if (Array.isArray(value)) return value.filter(Boolean);
+  if (typeof value === "string" && value.trim()) {
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed)) return parsed.filter(Boolean);
+    } catch (e) {}
+  }
+  return [];
+}
+
+function storagePath(url) {
+  const mark = "/object/public/" + BUCKET + "/";
+  const i = String(url || "").indexOf(mark);
+  if (i < 0) return "";
+  return decodeURIComponent(String(url).slice(i + mark.length));
+}
+
+function authed() {
+  try { return sessionStorage.getItem("manos-admin") === "ok"; } catch (e) { return false; }
+}
+
+function renderGate(message) {
+  document.getElementById("app").innerHTML = `
+    <form class="gate" id="gate">
+      <h1>Ingreso</h1>
+      <p>Esta pantalla es solo para Manos.</p>
+      <label for="pass">Contraseña</label>
+      <input id="pass" type="password" autocomplete="current-password" required>
+      <p class="err" id="gate-err" ${message ? "" : "hidden"}>${esc(message || "")}</p>
+      <button class="go" type="submit">Entrar</button>
+    </form>`;
+  document.getElementById("gate").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    if (document.getElementById("pass").value !== PASS) {
+      renderGate("Contraseña incorrecta.");
+      return;
+    }
+    try { sessionStorage.setItem("manos-admin", "ok"); } catch (e) {}
+    load();
+  });
+}
+
+function card(row) {
+  const pics = [row.foto_perfil].concat(works(row.fotos_trabajos)).filter(Boolean);
+  return `<article class="card" data-id="${esc(row.id)}">
+    <h3>${esc(row.nombre)}</h3>
+    <p class="meta">${esc(row.oficio)} · ${esc(row.barrio)}</p>
+    <p class="meta">WhatsApp ${esc(row.whatsapp)} · ${esc(row.experiencia)} ${String(row.experiencia) === "1" ? "año" : "años"}</p>
+    ${pics.length ? `<div class="pics">${pics.map((url) => `<img src="${esc(url)}" alt="">`).join("")}</div>` : ""}
+    <div class="actions">
+      <button class="ok" type="button" data-approve="${esc(row.id)}">Aprobar</button>
+      <button class="no" type="button" data-reject="${esc(row.id)}">Rechazar / Eliminar</button>
+    </div>
+    <p class="err" data-msg hidden></p>
+  </article>`;
+}
+
+function renderList(rows) {
+  const pending = rows.filter((row) => !row.aprobado);
+  const approved = rows.filter((row) => row.aprobado);
+  const block = (title, list, empty) => `<h2>${title}</h2>${list.length ? list.map(card).join("") : `<p class="empty">${empty}</p>`}`;
+  document.getElementById("app").innerHTML = block("Pendientes", pending, "No hay profesionales pendientes.") + block("Aprobados", approved, "No hay profesionales aprobados.");
+}
+
+async function load() {
+  document.getElementById("app").innerHTML = `<p class="empty">Cargando profesionales…</p>`;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/profesionales?select=*&order=created_at.desc`, { headers: headers() });
+    if (!res.ok) throw new Error("load");
+    const rows = await res.json();
+    renderList(Array.isArray(rows) ? rows : []);
+  } catch (e) {
+    document.getElementById("app").innerHTML = `<p class="err">No se pudo leer la lista.</p>`;
+  }
+}
+
+async function folderPaths(id) {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/${BUCKET}`, {
+      method: "POST",
+      headers: headers({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ prefix: id + "/", limit: 100 })
+    });
+    if (!res.ok) return [];
+    const rows = await res.json();
+    if (!Array.isArray(rows)) return [];
+    return rows.filter((item) => item && item.name).map((item) => id + "/" + item.name);
+  } catch (e) {
+    return [];
+  }
+}
+
+async function removeRow(row) {
+  const paths = [storagePath(row.foto_perfil)].concat(works(row.fotos_trabajos).map(storagePath)).concat(await folderPaths(row.id)).filter(Boolean);
+  if (paths.length) {
+    await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}`, {
+      method: "DELETE",
+      headers: headers({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ prefixes: paths })
+    });
+  }
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/profesionales?id=eq.${encodeURIComponent(row.id)}`, {
+    method: "DELETE",
+    headers: headers({ Prefer: "return=minimal" })
+  });
+  if (!res.ok) throw new Error("delete");
+}
+
+document.getElementById("app").addEventListener("click", async (ev) => {
+  const approve = ev.target.closest("[data-approve]");
+  const reject = ev.target.closest("[data-reject]");
+  if (!approve && !reject) return;
+  const cardEl = ev.target.closest(".card");
+  const msg = cardEl.querySelector("[data-msg]");
+  const id = (approve || reject).dataset.approve || (approve || reject).dataset.reject;
+  msg.hidden = true;
+  approve && (approve.disabled = true);
+  reject && (reject.disabled = true);
+  try {
+    if (approve) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/profesionales?id=eq.${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: headers({ "Content-Type": "application/json", Prefer: "return=representation" }),
+        body: JSON.stringify({ aprobado: true })
+      });
+      const rows = res.ok ? await res.json() : [];
+      if (!res.ok || !rows[0] || rows[0].aprobado !== true) throw new Error("approve");
+    } else {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/profesionales?select=*&id=eq.${encodeURIComponent(id)}`, { headers: headers() });
+      const rows = res.ok ? await res.json() : [];
+      if (!rows[0]) throw new Error("missing");
+      await removeRow(rows[0]);
+    }
+    load();
+  } catch (e) {
+    msg.hidden = false;
+    msg.textContent = approve ? "No se pudo aprobar el perfil." : "No se pudo eliminar el perfil.";
+    if (approve) approve.disabled = false;
+    if (reject) reject.disabled = false;
+  }
+});
+
+if (authed()) load();
+else renderGate();
+</script>
+</body>
+</html>
