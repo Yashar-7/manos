@@ -1158,6 +1158,18 @@ const CATS = [
   { id: "plomeria", label: "Plomería", icon: "wrench" },
   { id: "electricidad", label: "Electricidad", icon: "bolt" },
   { id: "pintura", label: "Pintura", icon: "roller" },
+  { id: "steelframe", label: "Steel Frame", icon: "wrench" },
+  { id: "refrigeracion", label: "Refrigeración", icon: "wrench" },
+  { id: "aire", label: "Aire acondicionado", icon: "wrench" },
+  { id: "heladeras", label: "Técnico de heladeras", icon: "wrench" },
+  { id: "durlock", label: "Durlock", icon: "wrench" },
+  { id: "techista", label: "Techista", icon: "wrench" },
+  { id: "jardinero", label: "Jardinero", icon: "wrench" },
+  { id: "fletero", label: "Fletero", icon: "wrench" },
+  { id: "cerrajero", label: "Cerrajero", icon: "wrench" },
+  { id: "electrodomesticos", label: "Técnico de electrodomésticos", icon: "wrench" },
+  { id: "tanques", label: "Limpieza de tanques", icon: "wrench" },
+  { id: "otra", label: "Otra", icon: "grid" },
   { id: "mas", label: "Más", icon: "grid" }
 ];
 
@@ -1187,6 +1199,17 @@ const CAT_LABEL = {
   plomeria: "Plomería",
   electricidad: "Electricidad",
   pintura: "Pintura",
+  steelframe: "Steel Frame",
+  refrigeracion: "Refrigeración",
+  heladeras: "Técnico de heladeras",
+  durlock: "Durlock",
+  techista: "Techista",
+  jardinero: "Jardinero",
+  fletero: "Fletero",
+  cerrajero: "Cerrajero",
+  electrodomesticos: "Técnico de electrodomésticos",
+  tanques: "Limpieza de tanques",
+  otra: "Otra",
   gas: "Gas",
   herreria: "Herrería",
   jardineria: "Jardinería",
@@ -1231,7 +1254,7 @@ function catButtons() {
 
 function matches(p, onlyFeatured) {
   if (state.barrio !== "todos" && p.barrio !== state.barrio) return false;
-  if (state.category !== "todas" && state.category !== "mas" && p.cat !== state.category) return false;
+  if (state.category !== "todas" && state.category !== "mas" && state.category !== "otra" && p.cat !== state.category) return false;
   if (state.query) {
     const blob = `${p.name} ${p.oficio} ${p.barrio} ${p.tags.join(" ")}`.toLowerCase();
     if (!blob.includes(state.query.toLowerCase())) return false;
@@ -1291,6 +1314,17 @@ function oficioCat(oficio) {
   if (text.includes("plom")) return "plomeria";
   if (text.includes("electric")) return "electricidad";
   if (text.includes("pint")) return "pintura";
+  if (text.includes("steel")) return "steelframe";
+  if (text.includes("refriger")) return "refrigeracion";
+  if (text.includes("aire")) return "aire";
+  if (text.includes("heladera")) return "heladeras";
+  if (text.includes("durlock")) return "durlock";
+  if (text.includes("techista")) return "techista";
+  if (text.includes("jardinero")) return "jardinero";
+  if (text.includes("fleter")) return "fletero";
+  if (text.includes("cerraj")) return "cerrajero";
+  if (text.includes("electrodom")) return "electrodomesticos";
+  if (text.includes("tanque")) return "tanques";
   return "mas";
 }
 
@@ -1617,11 +1651,30 @@ function okSheet(text, extra) {
   `);
 }
 
+const OFICIOS = ["Carpintero", "Plomero", "Electricista", "Otro", "Steel Frame", "Refrigeración", "Aire acondicionado", "Técnico de heladeras", "Durlock", "Techista", "Jardinero", "Fletero", "Cerrajero", "Técnico de electrodomésticos", "Limpieza de tanques"];
+const OTRA_VALUE = "__otra__";
+const OTRA_LABEL = "Otra profesión / Mi oficio no está en la lista";
+
 function oficioOptions(current) {
-  const base = ["Carpintero", "Plomero", "Electricista", "Otro"];
-  if (current && base.indexOf(current) < 0) base.push(current);
+  const known = !current || OFICIOS.indexOf(current) >= 0;
   return `<option value="" disabled ${current ? "" : "selected"}>Elegí tu oficio</option>` +
-    base.map((o) => `<option ${o === current ? "selected" : ""}>${esc(o)}</option>`).join("");
+    OFICIOS.map((o) => `<option value="${esc(o)}" ${o === current ? "selected" : ""}>${esc(o)}</option>`).join("") +
+    `<option value="${OTRA_VALUE}" ${current && !known ? "selected" : ""}>${esc(OTRA_LABEL)}</option>`;
+}
+
+function bindOtra(selectId, wrapId, inputId, current) {
+  const select = document.getElementById(selectId);
+  const wrap = document.getElementById(wrapId);
+  const input = document.getElementById(inputId);
+  const sync = () => { wrap.hidden = select.value !== OTRA_VALUE; };
+  select.addEventListener("change", sync);
+  if (current && OFICIOS.indexOf(current) < 0) input.value = current;
+  sync();
+}
+
+function oficioElegido(selectEl, inputEl) {
+  if (selectEl.value === OTRA_VALUE) return inputEl.value.trim();
+  return selectEl.value;
 }
 
 function registroWhatsApp(nombre, oficio, barrio, tel, anos) {
@@ -1698,13 +1751,11 @@ function openPro() {
       <label class="lbl" for="p-nombre">Nombre y apellido</label>
       <input id="p-nombre" name="nombre" required placeholder="Tu nombre y apellido" autocomplete="name">
       <label class="lbl" for="p-oficio">Oficio</label>
-      <select id="p-oficio" name="oficio" required>
-        <option value="" disabled selected>Elegí tu oficio</option>
-        <option>Carpintero</option>
-        <option>Plomero</option>
-        <option>Electricista</option>
-        <option>Otro</option>
-      </select>
+      <select id="p-oficio" name="oficio" required>${oficioOptions("")}</select>
+      <div id="p-otra-wrap" hidden>
+        <label class="lbl" for="p-otra">Escribí tu oficio</label>
+        <input id="p-otra" placeholder="Ej.: Instalador de piscinas">
+      </div>
       <label class="lbl" for="p-barrio">Barrio</label>
       <input id="p-barrio" name="barrio" required placeholder="Ej.: Güemes">
       <label class="lbl" for="p-tel">WhatsApp</label>
@@ -1750,11 +1801,17 @@ function openPro() {
     document.getElementById("trabajos-count").textContent = `${trabajos.length} de 4`;
   });
   document.getElementById("go-edit").addEventListener("click", openEditLookup);
+  bindOtra("p-oficio", "p-otra-wrap", "p-otra", "");
   document.getElementById("pro-form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const form = ev.target;
     const nombre = form.nombre.value.trim();
-    const oficio = form.oficio.value;
+    const oficio = oficioElegido(document.getElementById("p-oficio"), document.getElementById("p-otra"));
+    if (!oficio) {
+      err.hidden = false;
+      err.textContent = "Escribí tu oficio.";
+      return;
+    }
     const barrio = form.barrio.value.trim();
     const tel = form.tel.value.trim();
     const anos = form.anos.value.trim();
@@ -1991,6 +2048,10 @@ function openEdit(row) {
       <input id="e-nombre" name="nombre" required value="${esc(row.nombre || "")}" autocomplete="name">
       <label class="lbl" for="e-oficio">Oficio</label>
       <select id="e-oficio" name="oficio" required>${oficioOptions(row.oficio || "")}</select>
+      <div id="e-otra-wrap" hidden>
+        <label class="lbl" for="e-otra">Escribí tu oficio</label>
+        <input id="e-otra" placeholder="Ej.: Instalador de piscinas">
+      </div>
       <label class="lbl" for="e-barrio">Barrio</label>
       <input id="e-barrio" name="barrio" required value="${esc(row.barrio || "")}">
       <label class="lbl" for="e-tel">WhatsApp</label>
@@ -2008,6 +2069,7 @@ function openEdit(row) {
     </form>
   `);
   renderFotos();
+  bindOtra("e-oficio", "e-otra-wrap", "e-otra", row.oficio || "");
   const err = document.getElementById("e-error");
   document.getElementById("file-perfil").addEventListener("change", (ev) => {
     const file = imageFiles(ev.target.files)[0];
@@ -2059,6 +2121,12 @@ function openEdit(row) {
     ev.preventDefault();
     const form = ev.target;
     const btn = form.querySelector("button[type=submit]");
+    const oficio = oficioElegido(document.getElementById("e-oficio"), document.getElementById("e-otra"));
+    if (!oficio) {
+      err.hidden = false;
+      err.textContent = "Escribí tu oficio.";
+      return;
+    }
     btn.disabled = true;
     err.hidden = true;
     const changedPhotos = removed.length > 0 || items.some((it) => it.file);
@@ -2076,7 +2144,7 @@ function openEdit(row) {
       }
       const payload = {
         nombre: form.nombre.value.trim(),
-        oficio: form.oficio.value,
+        oficio,
         barrio: form.barrio.value.trim(),
         whatsapp: form.tel.value.trim(),
         experiencia: experienciaValue(form.anos.value.trim())
@@ -2153,6 +2221,16 @@ document.addEventListener("click", (e) => {
   const cat = e.target.closest("[data-cat]");
   if (cat) {
     if (cat.dataset.cat === "mas") { openMore(); return; }
+    if (cat.dataset.cat === "otra") {
+      state.category = state.category === "otra" ? "todas" : "otra";
+      render();
+      if (state.category === "otra") {
+        const view = document.getElementById("view-" + state.view);
+        const input = view && view.querySelector(".js-search input");
+        if (input) input.focus();
+      }
+      return;
+    }
     state.category = state.category === cat.dataset.cat ? "todas" : cat.dataset.cat;
     render();
     return;

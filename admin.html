@@ -33,6 +33,24 @@
   }
   header strong { display: block; font-size: 20px; letter-spacing: -0.04em; }
   header span { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .admin-nav { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .admin-nav[hidden] { display: none; }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    border-radius: 14px;
+    border: 0;
+    background: var(--navy);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .nav-out { background: #fff; color: var(--navy); border: 1.5px solid var(--line); }
+  .count { margin: 2px 0 16px; font-size: 15px; font-weight: 800; }
   main { width: min(640px, 100%); margin: 0 auto; padding: 16px 16px 40px; }
   .gate {
     margin-top: 18vh;
@@ -89,6 +107,10 @@
 <header>
   <strong>Manos</strong>
   <span>Aprobaciones</span>
+  <div class="admin-nav" id="admin-nav" hidden>
+    <a class="nav-btn" href="index.html">Volver a Manos</a>
+    <button class="nav-btn nav-out" type="button" id="logout">Cerrar sesión</button>
+  </div>
 </header>
 <main id="app"></main>
 <script>
@@ -130,7 +152,12 @@ function authed() {
   try { return sessionStorage.getItem("manos-admin") === "ok"; } catch (e) { return false; }
 }
 
+function showNav(on) {
+  document.getElementById("admin-nav").hidden = !on;
+}
+
 function renderGate(message) {
+  showNav(false);
   document.getElementById("app").innerHTML = `
     <form class="gate" id="gate">
       <h1>Ingreso</h1>
@@ -169,11 +196,12 @@ function card(row) {
 function renderList(rows) {
   const pending = rows.filter((row) => !row.aprobado);
   const approved = rows.filter((row) => row.aprobado);
-  const block = (title, list, empty) => `<h2>${title}</h2>${list.length ? list.map(card).join("") : `<p class="empty">${empty}</p>`}`;
+  const block = (title, list, empty) => `<h2>${title}</h2>${list.length ? list.map(card).join("") : `<p class="empty">${empty}</p>`}<p class="count">${title}: ${list.length}</p>`;
   document.getElementById("app").innerHTML = block("Pendientes", pending, "No hay profesionales pendientes.") + block("Aprobados", approved, "No hay profesionales aprobados.");
 }
 
 async function load() {
+  showNav(true);
   document.getElementById("app").innerHTML = `<p class="empty">Cargando profesionales…</p>`;
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/profesionales?select=*&order=created_at.desc`, { headers: headers() });
@@ -249,6 +277,11 @@ document.getElementById("app").addEventListener("click", async (ev) => {
     if (approve) approve.disabled = false;
     if (reject) reject.disabled = false;
   }
+});
+
+document.getElementById("logout").addEventListener("click", () => {
+  try { sessionStorage.removeItem("manos-admin"); } catch (e) {}
+  renderGate();
 });
 
 if (authed()) load();
